@@ -50,18 +50,29 @@ namespace PXLBeats
                 Console.WriteLine("0. Verlaat de Foodtruck Plaza en druk je kassabon af");
                 Console.Write("\nKies een foodtruck: ");
 
-                int truckChoice = int.Parse(Console.ReadLine());
-
-                if (truckChoice == 0)
+                //int truckChoice = int.Parse(Console.ReadLine());
+                if (int.TryParse(Console.ReadLine(), out int truckChoice) 
+                    && truckChoice >= 0 && truckChoice <= _foodTrucks.Count)
                 {
-                    browsingPlaza = false;
+                    if (truckChoice == 0)
+                    {
+                        browsingPlaza = false;
+                    }
+                    else
+                    {
+                        FoodTruck selectedTruck = _foodTrucks[truckChoice - 1];
+                        VisitFoodTruck(visitor, selectedTruck);
+                        browsingPlaza = false;
+                    }
                 }
                 else
                 {
-                    FoodTruck selectedTruck = _foodTrucks[truckChoice];
-                    VisitFoodTruck(visitor, selectedTruck);
-                    browsingPlaza = false;
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Ongeldige keuze!");
+                    Console.ResetColor();
+                    Console.ReadLine();
                 }
+                
             }
 
             Console.Clear();
