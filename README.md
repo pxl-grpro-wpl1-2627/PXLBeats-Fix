@@ -1,6 +1,6 @@
-# Oefening: PXL Beats Foodtruck Plaza
+# PE Debugging: PXL Beats Foodtruck Plaza
 
-In deze oefening los je de fouten en bugs op in een bestaande console-applicatie met klassen en verzamelingen (`Array` en `List<T>`).
+In deze PE los je de fouten en bugs op in een bestaande console-applicatie met klassen en verzamelingen (`Array` en `List<T>`).
 
 ## Intro
 
