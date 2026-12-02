@@ -313,6 +313,7 @@ namespace PXLBeats
                 int index = Array.IndexOf(_receiptCategories, item.Category);
                 if (index != -1)
                 {
+                    //BUG-15: increase value for each item in the category
                     counts[index] += 1;
                 }
             }
