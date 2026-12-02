@@ -32,6 +32,8 @@ namespace PXLBeats.Models
             WristbandCode = wristbandCode;
             IsVip = wristbandCode.StartsWith("VIP-");
             BalanceCoins = initialCoins;
+            //BUG-12: Initialise list before using it
+            OrderedItems = new List<MenuItem>(); 
         }
 
         public decimal CalculateFinalPrice(MenuItem item)
