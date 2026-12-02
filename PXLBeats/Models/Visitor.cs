@@ -14,13 +14,14 @@ namespace PXLBeats.Models
             get { return _balanceCoins; }
             set
             {
+                //BUG-04: set _balanceCoins field instead of property
                 if (value < 0)
                 {
-                    BalanceCoins = 0;
+                    _balanceCoins = 0; 
                 }
                 else
                 {
-                    BalanceCoins = value;
+                    _balanceCoins = value;
                 }
             }
         }
