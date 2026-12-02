@@ -67,7 +67,8 @@ namespace PXLBeats
             Console.Clear();
             PrintFinalReceipt(visitor);
             Console.WriteLine("\nBedankt voor je bezoek aan PXL Beats! Druk op Enter om af te sluiten...");
-            Console.ReadLine()
+            //Console.ReadLine() => semicolon is missing
+            Console.ReadLine();
         }
 
         static Visitor RegisterVisitor()
@@ -78,7 +79,8 @@ namespace PXLBeats
             {
                 ShowError("Naam mag niet leeg zijn.");
                 Console.Write("Wat is je naam? ");
-                name = Console.Readline();
+                //name = Console.Readline() => Readline should be ReadLine with a capital L
+                name = Console.ReadLine();
             }
 
             Console.Write("Geef je polsbandcode in (bv. PXL-1234 of VIP-9876): ");
@@ -110,7 +112,8 @@ namespace PXLBeats
 
         static bool IsValidWristbandCode(string code)
         {
-            if (string.IsNullOrWhiteSpace(Code) || code.Length != 8)
+            //if (string.IsNullOrWhiteSpace(Code) || code.Length != 8) => the parameter 'code' is written in camelCase   
+            if (string.IsNullOrWhiteSpace(code) || code.Length != 8)
             {
                 return false;
             }
@@ -177,7 +180,9 @@ namespace PXLBeats
 
         static void VisitFoodTruck(Visitor visitor, FoodTruck truck)
         {
-            Console.Clear;
+            //Console.Clear; => Console.Clear is a method and should be called with backets
+            Console.Clear();
+
             PrintHeader(visitor);
             Console.WriteLine($"\n--- Menu van {truck.Name} ({truck.Cuisine}) ---");
 

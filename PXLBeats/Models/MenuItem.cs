@@ -29,7 +29,8 @@ namespace PXLBeats.Models
         {
             name = name;
             Category = category;
-            PriceCoins = priceCoins
+            //PriceCoins = priceCoins => Missing semicolon
+            PriceCoins = priceCoins;
         }
     }
 }
