@@ -27,10 +27,17 @@ namespace PXLBeats.Models
 
         public MenuItem(string name, string category, decimal priceCoins)
         {
-            name = name;
+            //BUG-08: Initialise property instead of parameter
+            Name = name;
             Category = category;
             //PriceCoins = priceCoins => Missing semicolon
             PriceCoins = priceCoins;
+        }
+
+        //BUG-08: override ToString to display MenuItem-objects in console
+        public override string ToString()
+        {
+            return $"{Name} [{Category}] - {PriceCoins:F2} Coins";
         }
     }
 }
