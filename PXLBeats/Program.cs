@@ -67,9 +67,7 @@ namespace PXLBeats
                 }
                 else
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Ongeldige keuze!");
-                    Console.ResetColor();
+                    ShowError("Ongeldige keuze!");
                     Console.ReadLine();
                 }
                 
@@ -102,9 +100,7 @@ namespace PXLBeats
                 wristbandCode = Console.ReadLine().Trim().ToUpper();
                 if(!IsValidWristbandCode(wristbandCode))
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Ongeldige code!");
-                    Console.ResetColor();
+                    ShowError("Ongeldige code!");
                 }
                 else
                 {
@@ -184,9 +180,7 @@ namespace PXLBeats
             //BUG-03: Check for index -1
             if(index == -1)
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Ongeldige promocode.");
-                Console.ResetColor();
+                ShowError("Ongeldige promocode.");
                 return 0;
             }
 
