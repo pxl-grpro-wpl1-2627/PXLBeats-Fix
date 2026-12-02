@@ -52,7 +52,7 @@ namespace PXLBeats.Models
         {
             paidCoins = CalculateFinalPrice(item);
 
-            if (BalanceCoins >= paidCoins)
+            if (BalanceCoins < paidCoins)
             {
                 return false;
             }
