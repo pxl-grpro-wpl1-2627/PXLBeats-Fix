@@ -14,7 +14,9 @@ namespace PXLBeats.Models
             get { return _category; }
             set
             {
-                if (Array.IndexOf(_allowedCategories, value) == -1)
+                //BUG-09
+                //if (Array.IndexOf(_allowedCategories, value) == -1)
+                if (Array.IndexOf(_allowedCategories, value) != -1)
                 {
                     _category = value;
                 }
