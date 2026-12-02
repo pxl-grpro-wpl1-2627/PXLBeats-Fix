@@ -62,7 +62,7 @@ namespace PXLBeats
                     {
                         FoodTruck selectedTruck = _foodTrucks[truckChoice - 1];
                         VisitFoodTruck(visitor, selectedTruck);
-                        browsingPlaza = false;
+                        browsingPlaza = true; //BUG-13
                     }
                 }
                 else
@@ -267,8 +267,22 @@ namespace PXLBeats
             Console.WriteLine($"Polsbandje: {visitor.WristbandCode} ({(visitor.IsVip ? "VIP" : "Standaard")})");
             Console.WriteLine("-------------------------------------------------");
 
-            Console.WriteLine("Bestelde gerechten & dranken:");
-            Console.WriteLine(visitor.OrderedItems);
+            
+            //BUG-14: Print each item in list, not the list
+            //Console.WriteLine(visitor.OrderedItems);
+            if(visitor.OrderedItems.Count == 0)
+            {
+                Console.WriteLine("Geen bestellingen geplaatst.");
+            }
+            else
+            {
+                Console.WriteLine("Bestelde gerechten & dranken:");
+                foreach (MenuItem item in visitor.OrderedItems)
+                {
+                    Console.WriteLine(item);
+                }
+            }
+     
 
             Console.WriteLine("\nOverzicht per categorie:");
             int[] categoryCounts = GetCategoryCounts(visitor.OrderedItems);
