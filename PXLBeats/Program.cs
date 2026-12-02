@@ -83,8 +83,21 @@ namespace PXLBeats
                 name = Console.ReadLine();
             }
 
-            Console.Write("Geef je polsbandcode in (bv. PXL-1234 of VIP-9876): ");
-            string wristbandCode = Console.ReadLine().Trim().ToUpper();
+            //BUG02 - Loop untill valid wristbandcode:
+            string wristbandCode;
+            do
+            {
+                Console.Write("Geef je polsbandcode in (bv. PXL-1234 of VIP-9876): ");
+                wristbandCode = Console.ReadLine().Trim().ToUpper();
+                if(!IsValidWristbandCode(wristbandCode))
+                {
+                    Console.WriteLine("Ongeldige code!");
+                }
+                else
+                {
+                    break;
+                }
+            } while (true);
 
             decimal initialCoins = ReadInitialCoins();
             int bonusCoins = AskPromoBonusCoins();
