@@ -105,7 +105,9 @@ namespace PXLBeats
             int bonusCoins = AskPromoBonusCoins();
 
             // Registreer de bezoeker met naam en polsbandcode
-            Visitor visitor = CreateVisitor(wristbandCode, name, initialCoins + bonusCoins);
+            //Visitor visitor = CreateVisitor(wristbandCode, name, initialCoins + bonusCoins);
+            //BUG-05: change the order of the parameters
+            Visitor visitor = CreateVisitor(name, wristbandCode, initialCoins + bonusCoins);
 
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"\nWelkom {visitor.Name}! Je polsband ({visitor.WristbandCode}) is geladen met {visitor.BalanceCoins:F2} Coins.");
