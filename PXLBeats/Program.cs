@@ -198,10 +198,11 @@ namespace PXLBeats
 
         static void ShowFoodTrucks()
         {
+            //BUG-06: correct the index usage
             Console.WriteLine("\nBeschikbare Foodtrucks:");
-            for (int i = 0; i <= _foodTrucks.Count; i++)
+            for (int i = 0; i < _foodTrucks.Count; i++)
             {
-                Console.WriteLine($"{i}. {_foodTrucks[0].Describe()}");
+                Console.WriteLine($"{i + 1}. {_foodTrucks[i].Describe()}");
             }
         }
 
