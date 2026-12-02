@@ -91,7 +91,9 @@ namespace PXLBeats
                 wristbandCode = Console.ReadLine().Trim().ToUpper();
                 if(!IsValidWristbandCode(wristbandCode))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Ongeldige code!");
+                    Console.ResetColor();
                 }
                 else
                 {
@@ -165,6 +167,16 @@ namespace PXLBeats
             }
 
             int index = Array.IndexOf(_promoCodes, promoInput);
+
+            //BUG-03: Check for index -1
+            if(index == -1)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Ongeldige promocode.");
+                Console.ResetColor();
+                return 0;
+            }
+
             int bonus = _promoBonuses[index];
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"Promocode aanvaard! Je ontvangt {bonus} gratis bonus Coins!");
