@@ -41,7 +41,7 @@ namespace PXLBeats.Models
             if (IsVip)
             {
                 int vipDiscountPercentage = 20;
-                decimal discount = price * (vipDiscountPercentage / 100);
+                decimal discount = price * (vipDiscountPercentage / 100M); //BUG-11: use a decimal instead of an integer for the division
                 price -= discount;
             }
 
