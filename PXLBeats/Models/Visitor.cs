@@ -52,6 +52,7 @@ namespace PXLBeats.Models
         {
             paidCoins = CalculateFinalPrice(item);
 
+            //BUG-10: use less then instead of greater then
             if (BalanceCoins < paidCoins)
             {
                 return false;
