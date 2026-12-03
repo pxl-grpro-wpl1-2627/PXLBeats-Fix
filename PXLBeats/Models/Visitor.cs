@@ -50,6 +50,12 @@ namespace PXLBeats.Models
             return Math.Round(price, 2);
         }
 
+        /// <summary>
+        /// Probeer een MenuItem toe te voegen aan de bestaande bestelling
+        /// </summary>
+        /// <param name="item">Het gekozen menuitem</param>
+        /// <param name="paidCoins">Te betalen coins</param>
+        /// <returns></returns>
         public bool TryOrderItem(MenuItem item, out decimal paidCoins)
         {
             paidCoins = CalculateFinalPrice(item);

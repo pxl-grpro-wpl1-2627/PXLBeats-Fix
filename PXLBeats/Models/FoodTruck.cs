@@ -13,6 +13,10 @@ namespace PXLBeats.Models
             Menu = menu;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public string Describe()
         {
             //return $"{Name} ({Cuisine}) - {Menu.Count} gerechten" => missing semicolon
